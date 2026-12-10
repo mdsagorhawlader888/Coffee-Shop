@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Local Coffee Shop</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B4513' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17 8h1a4 4 0 1 1 0 8h-1'/><path d='M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-group">
+        <a href="mailto:hello@localcoffeeshop.com">hello@localcoffeeshop.com</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="top-bar-group">
+        <span>Aftabnagar, Dhaka</span>
+        <span>Mon–Fri 7am–8pm</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="logo"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>Local Coffee Shop</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html" class="active">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><svg class="inline-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="inline-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+          <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Gallery</h1>
+        <p>A glimpse inside our coffee bar, pastries, and cozy space.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb" alt="Freshly brewed coffee cup on a wooden table">
+            <div class="gallery-caption">Morning Brew</div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085" alt="Warm coffee shop table with espresso drinks">
+            <div class="gallery-caption">Coffee Table Moments</div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a" alt="Golden baked croissants and homemade pastries">
+            <div class="gallery-caption">Freshly Baked Pastries</div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096" alt="Roasted coffee beans and pour-over brewing">
+            <div class="gallery-caption">Artisan Pour-Over</div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e" alt="Cozy coffee shop interior and roasted beans">
+            <div class="gallery-caption">Roasted Coffee Beans</div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Creamy latte art served in a ceramic cup">
+            <div class="gallery-caption">Signature Latte Art</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+      <div class="lightbox-content">
+        <button class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+        <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">&#8250;</button>
+        <img src="" alt="" id="lightbox-img">
+        <div class="lightbox-bar">
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+          <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="heading-with-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>Local Coffee Shop</h3>
+          <p>Small-batch roasted coffee and warm scratch-baked pastries crafted daily for our neighborhood.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours &amp; Visit</h4>
+          <ul class="footer-links">
+            <li>Mon–Fri: 7am–8pm</li>
+            <li>Sat–Sun: 8am–6pm</li>
+            <li>Aftabnagar, Dhaka 1212</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Local Coffee Shop. All rights reserved.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

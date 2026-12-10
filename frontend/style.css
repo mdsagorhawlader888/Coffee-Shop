@@ -125,6 +125,18 @@ a {
   top: 0;
   z-index: 100;
   border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.site-header.scrolled {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .site-header.scrolled {
+  background-color: rgba(22, 16, 12, 0.92);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
 .navbar {
@@ -667,10 +679,17 @@ a {
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 .add-bag-btn:hover {
   background-color: var(--bg);
+}
+
+.add-bag-btn.added {
+  background-color: #1E6B3A;
+  color: #FFFFFF;
+  transform: scale(1.05);
 }
 
 .bag-pill {
@@ -812,6 +831,21 @@ a {
 
 .lightbox.open {
   display: flex;
+  animation: fadeIn 0.2s ease;
+}
+
+.lightbox.open .lightbox-content {
+  animation: scaleIn 0.22s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .lightbox-content {
@@ -1126,5 +1160,15 @@ a {
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

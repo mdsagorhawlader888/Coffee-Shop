@@ -101,6 +101,13 @@ if (addBagButtons.length > 0) {
       bagCount += 1;
       bagTotal += price;
       updateBagUI();
+
+      btn.textContent = "Added ✓";
+      btn.classList.add("added");
+      setTimeout(function () {
+        btn.textContent = "+ Add";
+        btn.classList.remove("added");
+      }, 700);
     });
   });
 }
@@ -175,6 +182,22 @@ if (galleryItems.length > 0 && lightbox) {
       closeLightbox();
     }
   });
+
+  let touchStartX = 0;
+  lightbox.addEventListener("touchstart", function (event) {
+    if (event.changedTouches.length > 0) {
+      touchStartX = event.changedTouches[0].clientX;
+    }
+  }, { passive: true });
+
+  lightbox.addEventListener("touchend", function (event) {
+    if (event.changedTouches.length > 0) {
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        showLightboxSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+      }
+    }
+  }, { passive: true });
 }
 
 document.addEventListener("keydown", function (event) {
@@ -206,12 +229,17 @@ if (form) {
   });
 }
 
-// 7. Back to Top
+// 7. Sticky Header & Back to Top
+const siteHeader = document.querySelector(".site-header");
 const backToTopBtn = document.querySelector(".back-to-top");
 
 window.addEventListener("scroll", function () {
+  const y = window.scrollY;
+  if (siteHeader) {
+    siteHeader.classList.toggle("scrolled", y > 10);
+  }
   if (backToTopBtn) {
-    backToTopBtn.classList.toggle("visible", window.scrollY > 240);
+    backToTopBtn.classList.toggle("visible", y > 240);
   }
 });
 

@@ -5,29 +5,31 @@
    ================================ */
 
 :root {
-  --primary: #8B4513;
-  --primary-dark: #6E360E;
-  --bg: #FFF8DC;
+  --primary: #5C3D2E;
+  --primary-dark: #3E271C;
+  --footer-bg: #241710;
+  --bg: #F5EFE6;
   --page-bg: #FFFFFF;
-  --surface: #FFFDF7;
-  --text: #2C2C2C;
-  --muted: #666666;
-  --border: #EAE4D7;
+  --surface: #FAF7F2;
+  --text: #241E1B;
+  --muted: #6B625C;
+  --border: #E8E0D5;
   --white: #FFFFFF;
   --success-bg: #E9F7EF;
   --success-text: #1E6B3A;
   --success-border: #A9DFBF;
-  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 2px 12px rgba(36, 23, 16, 0.05);
+  --shadow-md: 0 10px 28px rgba(36, 23, 16, 0.1);
 }
 
 [data-theme="dark"] {
-  --page-bg: #16100C;
-  --surface: #211711;
-  --bg: #2B1D15;
-  --text: #F4EDE4;
-  --muted: #C4B5A5;
-  --border: #3B2A20;
+  --page-bg: #120D0A;
+  --surface: #1C140F;
+  --footer-bg: #0B0705;
+  --bg: #251B14;
+  --text: #F2EAE1;
+  --muted: #B8A99A;
+  --border: #33241B;
 }
 
 * {
@@ -1002,9 +1004,10 @@ a {
 }
 
 .site-footer {
-  background-color: var(--primary);
-  color: var(--white);
-  padding: 2.5rem 0 1.25rem;
+  background-color: var(--footer-bg);
+  color: #F2EAE1;
+  padding: 2.75rem 0 1.35rem;
+  border-top: 1px solid var(--border);
   margin-top: auto;
 }
 

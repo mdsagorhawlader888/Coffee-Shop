@@ -155,9 +155,17 @@ function closeLightbox() {
 
 if (galleryItems.length > 0 && lightbox) {
   galleryItems.forEach(function (item, index) {
-    item.addEventListener("click", function () {
+    function openItem() {
       showLightboxSlide(index);
       lightbox.classList.add("open");
+    }
+
+    item.addEventListener("click", openItem);
+    item.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openItem();
+      }
     });
   });
 
@@ -259,7 +267,10 @@ rowWrappers.forEach(function (wrapper) {
 
   function getStep() {
     const card = track.querySelector(".product-card");
-    return card ? card.getBoundingClientRect().width + 16 : 300;
+    if (!card) return 300;
+    const style = window.getComputedStyle(track);
+    const gap = parseFloat(style.columnGap || style.gap || "24") || 24;
+    return card.getBoundingClientRect().width + gap;
   }
 
   if (nextBtn) {

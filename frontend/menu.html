@@ -51,11 +51,15 @@
 
     <section class="section">
       <div class="container">
-        <div class="menu-filters" role="group" aria-label="Filter menu by category">
-          <button class="filter-btn active" type="button" data-filter="all">All (12)</button>
-          <button class="filter-btn" type="button" data-filter="drinks">Drinks (6)</button>
-          <button class="filter-btn" type="button" data-filter="pastries">Pastries (6)</button>
+        <div class="menu-toolbar">
+          <div class="menu-filters" role="group" aria-label="Filter menu by category" style="border-bottom: none; margin-bottom: 0;">
+            <button class="filter-btn active" type="button" data-filter="all">All (12)</button>
+            <button class="filter-btn" type="button" data-filter="drinks">Drinks (6)</button>
+            <button class="filter-btn" type="button" data-filter="pastries">Pastries (6)</button>
+          </div>
+          <input type="search" id="menu-search" class="menu-search" placeholder="Search drinks or pastries..." aria-label="Search menu items">
         </div>
+        <p class="menu-empty" id="menu-empty">No menu items match your search.</p>
 
         <div class="menu-category" data-category="drinks">
           <h2 class="heading-with-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>Drinks</h2>
@@ -111,7 +115,7 @@
               </div>
             </article>
             <article class="product-card menu-card">
-              <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" alt="Chai Latte" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=800&q=80" alt="Chai Latte" loading="lazy">
               <div class="product-meta">
                 <div>
                   <h3>Chai Latte</h3>
@@ -194,7 +198,23 @@
 
   <div class="bag-pill" id="bag-pill" role="status" aria-live="polite">
     <span id="bag-summary">Bag: 0 items · $0.00</span>
+    <button class="bag-open-btn" id="bag-open" type="button">View Bag</button>
     <button class="bag-clear-btn" id="bag-clear" type="button">Clear</button>
+  </div>
+
+  <div class="bag-modal" id="bag-modal" role="dialog" aria-modal="true" aria-label="Your order bag">
+    <div class="bag-modal-card">
+      <div class="bag-modal-header">
+        <h3>Your Order Bag</h3>
+        <button class="bag-modal-close" id="bag-modal-close" type="button" aria-label="Close bag">&times;</button>
+      </div>
+      <ul class="bag-items-list" id="bag-items-list"></ul>
+      <div class="bag-modal-footer">
+        <strong id="bag-modal-total">Total: $0.00</strong>
+        <button class="btn" id="bag-confirm-btn" type="button">Confirm Order</button>
+      </div>
+      <div class="bag-confirm-msg" id="bag-confirm-msg" role="status"></div>
+    </div>
   </div>
 
   <button class="back-to-top" type="button" aria-label="Back to top">↑</button>

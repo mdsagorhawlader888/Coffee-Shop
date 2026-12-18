@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
 /* ================================
    Local Coffee Shop — Clean Minimalist UI
@@ -55,6 +55,12 @@ body {
 
 main {
   flex: 1;
+  animation: pageFade 0.28s ease both;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .container {
@@ -63,10 +69,18 @@ main {
   margin: 0 auto;
 }
 
-h1, h2, h3 {
+h1, h2 {
+  font-family: 'Fraunces', Georgia, serif;
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+h3 {
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 
@@ -83,41 +97,19 @@ a {
    ================================ */
 
 .top-bar {
-  background-color: #FAF8F5;
-  border-bottom: 1px solid #ECE7DF;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
   font-size: 0.76rem;
+  letter-spacing: 0.03em;
   color: var(--muted);
-  padding: 0.38rem 0;
+  padding: 0.42rem 0;
+  text-align: center;
 }
 
 [data-theme="dark"] .top-bar {
   background-color: #120C08;
   border-bottom-color: var(--border);
   color: var(--muted);
-}
-
-.top-bar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.top-bar-group {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.top-bar a {
-  color: var(--text);
-  text-decoration: none;
-}
-
-.top-bar a:hover {
-  text-decoration: underline;
 }
 
 .site-header {
@@ -639,6 +631,41 @@ a {
   font-size: 1.25rem;
 }
 
+.roastery-banner {
+  margin-top: 1.5rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.roastery-eyebrow {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+[data-theme="dark"] .roastery-eyebrow {
+  color: #E3A869;
+}
+
+.roastery-banner h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-bottom: 0.6rem;
+}
+
+.roastery-banner p {
+  color: var(--muted);
+  max-width: 52ch;
+  margin: 0 auto 1.25rem;
+  font-size: 0.94rem;
+}
+
 /* ================================
    Menu Page (3 -> 1 Clean Grid)
    ================================ */
@@ -731,21 +758,118 @@ a {
   gap: 1.5rem;
 }
 
-.add-bag-btn {
-  background-color: rgba(255, 255, 255, 0.92);
+/* Boutique Editorial Menu Card */
+.menu-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-card-media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.menu-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.menu-card:hover .menu-card-media img {
+  transform: scale(1.04);
+}
+
+.menu-card-body {
+  padding: 1.15rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.menu-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.menu-card-top h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.16rem;
+  font-weight: 600;
+}
+
+.menu-card-price {
+  font-size: 0.92rem;
+  font-weight: 700;
   color: var(--primary);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .menu-card-price {
+  color: #E3A869;
+}
+
+.menu-card-desc {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-bottom: 0.45rem;
+}
+
+.menu-notes {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.95rem;
+}
+
+.menu-card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.menu-option-pill {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  background-color: var(--bg);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+}
+
+.add-bag-btn {
+  background-color: var(--primary);
+  color: var(--white);
   border: none;
   border-radius: 999px;
-  padding: 0.3rem 0.75rem;
+  padding: 0.34rem 0.85rem;
   font-family: inherit;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .add-bag-btn:hover {
-  background-color: var(--bg);
+  background-color: var(--primary-dark);
 }
 
 .add-bag-btn.added {

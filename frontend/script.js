@@ -72,7 +72,9 @@ function applyMenuFilters() {
 
     category.querySelectorAll(".menu-card").forEach(function (card) {
       const title = (card.querySelector("h3") ? card.querySelector("h3").textContent : "").toLowerCase();
-      const desc = (card.querySelector(".product-sub") ? card.querySelector(".product-sub").textContent : "").toLowerCase();
+      const descEl = card.querySelector(".menu-card-desc, .product-sub");
+      const notesEl = card.querySelector(".menu-notes");
+      const desc = (descEl ? descEl.textContent : "").toLowerCase() + " " + (notesEl ? notesEl.textContent : "").toLowerCase();
       const matchesSearch = !query || title.includes(query) || desc.includes(query);
       const showCard = matchesCategory && matchesSearch;
 

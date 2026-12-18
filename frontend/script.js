@@ -85,6 +85,9 @@ function applyMenuFilters() {
         card.classList.remove("filter-enter");
         void card.offsetWidth;
         card.classList.add("filter-enter");
+        setTimeout(function () {
+          card.classList.remove("filter-enter");
+        }, 300);
       }
     });
 
@@ -219,10 +222,11 @@ if (addBagButtons.length > 0) {
       } else {
         bagItems[name] = { price: price, qty: 1 };
       }
+      const wasVisible = bagPill && bagPill.classList.contains("visible");
       if (bagConfirmMsg) bagConfirmMsg.classList.remove("visible");
       updateBagUI();
 
-      if (bagPill) {
+      if (bagPill && wasVisible) {
         bagPill.classList.remove("bump");
         void bagPill.offsetWidth;
         bagPill.classList.add("bump");
@@ -473,8 +477,13 @@ if ("IntersectionObserver" in window && revealTargets.length > 0) {
     function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          revealObserver.unobserve(entry.target);
+          const target = entry.target;
+          target.classList.add("in-view");
+          revealObserver.unobserve(target);
+          setTimeout(function () {
+            target.style.transitionDelay = "";
+            target.classList.remove("scroll-reveal", "in-view");
+          }, 650);
         }
       });
     },

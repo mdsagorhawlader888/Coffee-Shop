@@ -59,8 +59,8 @@ main {
 }
 
 @keyframes pageFade {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .container {
@@ -413,7 +413,6 @@ a {
   z-index: 2;
   padding: 2rem;
   max-width: 520px;
-  animation: heroRise 0.55s ease both;
 }
 
 @keyframes heroRise {
@@ -520,7 +519,7 @@ a {
   display: grid;
   place-items: center;
   z-index: 5;
-  transition: transform 0.15s ease, background-color 0.2s ease;
+  transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
 }
 
 .row-nav-btn:hover {
@@ -785,7 +784,7 @@ a {
 }
 
 .menu-card.filter-enter {
-  animation: cardPop 0.28s ease both;
+  animation: cardPop 0.28s ease backwards;
 }
 
 @keyframes cardPop {
@@ -1397,7 +1396,7 @@ a {
 .scroll-reveal {
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s ease;
 }
 
 .scroll-reveal.in-view {

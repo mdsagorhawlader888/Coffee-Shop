@@ -288,7 +288,7 @@ const lightboxPrev = document.querySelector(".lightbox-prev");
 const lightboxNext = document.querySelector(".lightbox-next");
 let currentSlide = 0;
 
-function showLightboxSlide(index) {
+function showLightboxSlide(index, animate) {
   if (!galleryItems.length || !lightboxImg || !lightboxCaption) return;
   currentSlide = (index + galleryItems.length) % galleryItems.length;
 
@@ -297,11 +297,21 @@ function showLightboxSlide(index) {
   const caption = item.querySelector(".gallery-caption");
   if (!img) return;
 
-  lightboxImg.src = img.src;
-  lightboxImg.alt = img.alt;
-  lightboxCaption.textContent = caption ? caption.textContent : img.alt;
-  if (lightboxCounter) {
-    lightboxCounter.textContent = (currentSlide + 1) + " / " + galleryItems.length;
+  function applySlide() {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = caption ? caption.textContent : img.alt;
+    if (lightboxCounter) {
+      lightboxCounter.textContent = (currentSlide + 1) + " / " + galleryItems.length;
+    }
+    lightboxImg.classList.remove("fading");
+  }
+
+  if (animate) {
+    lightboxImg.classList.add("fading");
+    setTimeout(applySlide, 120);
+  } else {
+    applySlide();
   }
 }
 
@@ -328,13 +338,13 @@ if (galleryItems.length > 0 && lightbox) {
 
   if (lightboxPrev) {
     lightboxPrev.addEventListener("click", function () {
-      showLightboxSlide(currentSlide - 1);
+      showLightboxSlide(currentSlide - 1, true);
     });
   }
 
   if (lightboxNext) {
     lightboxNext.addEventListener("click", function () {
-      showLightboxSlide(currentSlide + 1);
+      showLightboxSlide(currentSlide + 1, true);
     });
   }
 
@@ -372,9 +382,9 @@ document.addEventListener("keydown", function (event) {
     closeBagModal();
   } else if (lightbox && lightbox.classList.contains("open")) {
     if (event.key === "ArrowLeft") {
-      showLightboxSlide(currentSlide - 1);
+      showLightboxSlide(currentSlide - 1, true);
     } else if (event.key === "ArrowRight") {
-      showLightboxSlide(currentSlide + 1);
+      showLightboxSlide(currentSlide + 1, true);
     }
   }
 });
@@ -395,19 +405,30 @@ if (form) {
   });
 }
 
-// 7. Sticky Header & Back to Top
+// 7. Sticky Header, Scroll Progress Bar & Back to Top
 const siteHeader = document.querySelector(".site-header");
 const backToTopBtn = document.querySelector(".back-to-top");
+const progressBar = document.createElement("div");
+progressBar.className = "scroll-progress";
+progressBar.setAttribute("aria-hidden", "true");
+document.body.appendChild(progressBar);
 
-window.addEventListener("scroll", function () {
+function updateScrollUI() {
   const y = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+  progressBar.style.width = pct.toFixed(1) + "%";
+
   if (siteHeader) {
     siteHeader.classList.toggle("scrolled", y > 10);
   }
   if (backToTopBtn) {
     backToTopBtn.classList.toggle("visible", y > 240);
   }
-});
+}
+
+window.addEventListener("scroll", updateScrollUI, { passive: true });
+updateScrollUI();
 
 if (backToTopBtn) {
   backToTopBtn.addEventListener("click", function () {

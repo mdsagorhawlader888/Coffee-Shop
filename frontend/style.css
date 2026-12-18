@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
+@view-transition {
+  navigation: auto;
+}
+
 /* ================================
    Local Coffee Shop — Clean Minimalist UI
    ================================ */
@@ -104,6 +108,7 @@ a {
   color: var(--muted);
   padding: 0.42rem 0;
   text-align: center;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 [data-theme="dark"] .top-bar {
@@ -119,7 +124,24 @@ a {
   top: 0;
   z-index: 100;
   border-bottom: 1px solid var(--border);
-  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+  view-transition-name: site-header;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background-color: var(--primary);
+  z-index: 150;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+[data-theme="dark"] .scroll-progress {
+  background-color: #E3A869;
 }
 
 .site-header.scrolled {
@@ -615,6 +637,7 @@ a {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1.5rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .clean-card h3 {
@@ -1252,6 +1275,11 @@ a {
   max-height: 74vh;
   object-fit: cover;
   display: block;
+  transition: opacity 0.18s ease;
+}
+
+.lightbox-content img.fading {
+  opacity: 0.35;
 }
 
 .lightbox-bar {
@@ -1313,12 +1341,14 @@ a {
   font-size: 0.95rem;
   color: var(--text);
   background-color: var(--page-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-  outline: 2px solid var(--primary);
+  outline: none;
   border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(92, 61, 46, 0.18);
 }
 
 .form-status {
@@ -1334,6 +1364,7 @@ a {
 
 .form-status.visible {
   display: block;
+  animation: fadeIn 0.25s ease;
 }
 
 .info-list {

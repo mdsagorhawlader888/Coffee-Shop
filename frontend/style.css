@@ -253,7 +253,11 @@ a {
   place-items: center;
   font-size: 1rem;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] .theme-toggle {
+  transform: rotate(180deg);
 }
 
 .theme-toggle:hover {
@@ -296,6 +300,10 @@ a {
 .btn:hover {
   background-color: var(--primary-dark);
   transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-white {
@@ -379,6 +387,7 @@ a {
   align-items: center;
   justify-content: center;
   text-align: center;
+  animation: heroRise 0.45s ease both;
 }
 
 .bento-stack {
@@ -392,6 +401,11 @@ a {
   align-items: center;
   justify-content: center;
   text-align: center;
+  animation: heroRise 0.45s ease 0.1s both;
+}
+
+.bento-sub:nth-child(2) {
+  animation-delay: 0.18s;
 }
 
 .bento-overlay {
@@ -770,6 +784,15 @@ a {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.menu-card.filter-enter {
+  animation: cardPop 0.28s ease both;
+}
+
+@keyframes cardPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 .menu-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
@@ -905,6 +928,16 @@ a {
   pointer-events: auto;
 }
 
+.bag-pill.bump {
+  animation: pillBump 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pillBump {
+  0% { transform: translate(-50%, 0) scale(1); }
+  50% { transform: translate(-50%, -2px) scale(1.06); }
+  100% { transform: translate(-50%, 0) scale(1); }
+}
+
 .bag-open-btn,
 .bag-clear-btn {
   background: rgba(255, 255, 255, 0.2);
@@ -932,6 +965,10 @@ a {
 .bag-modal.open {
   display: flex;
   animation: fadeIn 0.2s ease;
+}
+
+.bag-modal.open .bag-modal-card {
+  animation: scaleIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .bag-modal-card {
@@ -1057,6 +1094,12 @@ a {
   border-radius: 10px;
   padding: 1.25rem 1rem;
   text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
 }
 
 .stat-value {
@@ -1099,6 +1142,12 @@ a {
   object-fit: cover;
   margin-bottom: 1rem;
   border: 2px solid var(--border);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.team-card:hover img {
+  transform: scale(1.04);
+  border-color: var(--primary);
 }
 
 .team-role {
@@ -1334,13 +1383,26 @@ a {
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
   z-index: 90;
 }
 
 .back-to-top.visible {
   opacity: 1;
   pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.scroll-reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .site-footer {

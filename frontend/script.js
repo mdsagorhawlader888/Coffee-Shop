@@ -82,6 +82,9 @@ function applyMenuFilters() {
       if (showCard) {
         visibleInCategory += 1;
         totalVisibleCards += 1;
+        card.classList.remove("filter-enter");
+        void card.offsetWidth;
+        card.classList.add("filter-enter");
       }
     });
 
@@ -218,6 +221,12 @@ if (addBagButtons.length > 0) {
       }
       if (bagConfirmMsg) bagConfirmMsg.classList.remove("visible");
       updateBagUI();
+
+      if (bagPill) {
+        bagPill.classList.remove("bump");
+        void bagPill.offsetWidth;
+        bagPill.classList.add("bump");
+      }
 
       btn.textContent = "Added ✓";
       btn.classList.add("added");
@@ -451,3 +460,28 @@ rowWrappers.forEach(function (wrapper) {
     });
   }
 });
+
+// 9. Staggered Scroll Reveal across Cards & Sections
+const revealTargets = document.querySelectorAll(".clean-card, .menu-card, .gallery-item, .stat-card, .hours-strip, .roastery-banner");
+if ("IntersectionObserver" in window && revealTargets.length > 0) {
+  revealTargets.forEach(function (el, idx) {
+    el.classList.add("scroll-reveal");
+    el.style.transitionDelay = ((idx % 3) * 60) + "ms";
+  });
+
+  const revealObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.06 }
+  );
+
+  revealTargets.forEach(function (el) {
+    revealObserver.observe(el);
+  });
+}

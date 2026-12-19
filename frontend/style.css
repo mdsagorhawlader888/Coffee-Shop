@@ -87,7 +87,7 @@ main {
 
 .container {
   width: 95%;
-  max-width: 1440px;
+  max-width: 1760px;
   margin: 0 auto;
 }
 
@@ -634,7 +634,7 @@ a {
   position: relative;
   border-radius: 6px;
   overflow: hidden;
-  aspect-ratio: 1 / 1.06;
+  aspect-ratio: 4 / 4.6;
   background-color: var(--surface);
   box-shadow: none;
 }

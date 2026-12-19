@@ -454,9 +454,11 @@ rowWrappers.forEach(function (wrapper) {
 
   function updateCarouselControls() {
     const maxScroll = track.scrollWidth - track.clientWidth;
+    const hasPrev = track.scrollLeft > 4;
     if (prevBtn) {
-      prevBtn.classList.toggle("is-hidden", track.scrollLeft <= 4);
+      prevBtn.classList.toggle("is-hidden", !hasPrev);
     }
+    wrapper.classList.toggle("has-prev", hasPrev);
     wrapper.classList.toggle("has-more", maxScroll > 8 && track.scrollLeft < maxScroll - 8);
   }
 

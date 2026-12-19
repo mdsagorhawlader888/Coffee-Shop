@@ -1,0 +1,12 @@
+{
+  "name": "local-coffee-shop-backend",
+  "version": "1.0.0",
+  "description": "Lightweight zero-dependency Node.js REST API for Local Coffee Shop",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

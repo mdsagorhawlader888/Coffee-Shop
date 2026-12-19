@@ -132,7 +132,37 @@ const bagItemsList = document.querySelector("#bag-items-list");
 const bagModalTotal = document.querySelector("#bag-modal-total");
 const bagConfirmBtn = document.querySelector("#bag-confirm-btn");
 const bagConfirmMsg = document.querySelector("#bag-confirm-msg");
-const bagItems = {};
+const BAG_STORAGE_KEY = "coffee-bag";
+let bagItems = {};
+
+function loadBag() {
+  try {
+    const raw = localStorage.getItem(BAG_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return {};
+    const clean = {};
+    Object.keys(parsed).forEach(function (name) {
+      const entry = parsed[name];
+      if (entry && typeof entry.price === "number" && typeof entry.qty === "number" && entry.qty > 0) {
+        clean[name] = { price: entry.price, qty: Math.floor(entry.qty) };
+      }
+    });
+    return clean;
+  } catch (err) {
+    return {};
+  }
+}
+
+function saveBag() {
+  try {
+    localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(bagItems));
+  } catch (err) {
+    // Ignore storage errors
+  }
+}
+
+bagItems = loadBag();
 
 function closeBagModal() {
   if (bagModal) bagModal.classList.remove("open");
@@ -172,7 +202,14 @@ function updateBagUI() {
         li.className = "bag-item-row";
 
         const info = document.createElement("div");
-        info.innerHTML = "<strong>" + name + "</strong><br><small>$" + (item.price * item.qty).toFixed(2) + "</small>";
+        const titleEl = document.createElement("strong");
+        titleEl.textContent = name;
+        const brEl = document.createElement("br");
+        const priceEl = document.createElement("small");
+        priceEl.textContent = "$" + (item.price * item.qty).toFixed(2);
+        info.appendChild(titleEl);
+        info.appendChild(brEl);
+        info.appendChild(priceEl);
 
         const controls = document.createElement("div");
         controls.className = "bag-qty-controls";
@@ -185,6 +222,7 @@ function updateBagUI() {
         minusBtn.addEventListener("click", function () {
           item.qty -= 1;
           if (item.qty <= 0) delete bagItems[name];
+          saveBag();
           updateBagUI();
         });
 
@@ -198,6 +236,7 @@ function updateBagUI() {
         plusBtn.setAttribute("aria-label", "Increase " + name);
         plusBtn.addEventListener("click", function () {
           item.qty += 1;
+          saveBag();
           updateBagUI();
         });
 
@@ -222,6 +261,7 @@ if (addBagButtons.length > 0) {
       } else {
         bagItems[name] = { price: price, qty: 1 };
       }
+      saveBag();
       const wasVisible = bagPill && bagPill.classList.contains("visible");
       if (bagConfirmMsg) bagConfirmMsg.classList.remove("visible");
       updateBagUI();
@@ -245,6 +285,7 @@ if (addBagButtons.length > 0) {
 if (bagClear) {
   bagClear.addEventListener("click", function () {
     Object.keys(bagItems).forEach(function (k) { delete bagItems[k]; });
+    saveBag();
     updateBagUI();
     closeBagModal();
   });
@@ -271,10 +312,16 @@ if (bagConfirmBtn && bagConfirmMsg) {
   bagConfirmBtn.addEventListener("click", function () {
     if (Object.keys(bagItems).length === 0) return;
     Object.keys(bagItems).forEach(function (k) { delete bagItems[k]; });
+    saveBag();
     updateBagUI();
     bagConfirmMsg.textContent = "Order received! Freshly brewed and baked items will be ready soon.";
     bagConfirmMsg.classList.add("visible");
   });
+}
+
+// Hydrate bag UI from localStorage on page load
+if (bagPill || bagItemsList) {
+  updateBagUI();
 }
 
 // 5. Gallery Lightbox Carousel (only runs on gallery.html)

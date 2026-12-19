@@ -527,15 +527,15 @@ a {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 120px;
+  width: 56px;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 55%, var(--page-bg) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.38) 60%, rgba(255, 255, 255, 0.92) 100%);
   z-index: 3;
   transition: opacity 0.25s ease;
 }
 
 [data-theme="dark"] .row-wrapper.has-more::after {
-  background: linear-gradient(90deg, rgba(18, 13, 10, 0) 0%, rgba(18, 13, 10, 0.72) 55%, var(--page-bg) 100%);
+  background: linear-gradient(90deg, rgba(18, 13, 10, 0) 0%, rgba(18, 13, 10, 0.38) 60%, rgba(18, 13, 10, 0.92) 100%);
 }
 
 .row-wrapper.has-prev::before {
@@ -544,15 +544,15 @@ a {
   top: 0;
   left: 0;
   bottom: 0;
-  width: 120px;
+  width: 56px;
   pointer-events: none;
-  background: linear-gradient(270deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 55%, var(--page-bg) 100%);
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.38) 60%, rgba(255, 255, 255, 0.92) 100%);
   z-index: 3;
   transition: opacity 0.25s ease;
 }
 
 [data-theme="dark"] .row-wrapper.has-prev::before {
-  background: linear-gradient(270deg, rgba(18, 13, 10, 0) 0%, rgba(18, 13, 10, 0.72) 55%, var(--page-bg) 100%);
+  background: linear-gradient(270deg, rgba(18, 13, 10, 0) 0%, rgba(18, 13, 10, 0.38) 60%, rgba(18, 13, 10, 0.92) 100%);
 }
 
 .product-row {

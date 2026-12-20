@@ -536,7 +536,7 @@ rowWrappers.forEach(function (wrapper) {
 });
 
 // 9. Staggered Scroll Reveal across Cards & Sections
-const revealTargets = document.querySelectorAll(".clean-card, .menu-card, .gallery-item, .stat-card, .hours-strip, .roastery-banner");
+const revealTargets = document.querySelectorAll(".pillar-item, .story-block, .team-card, .clean-card, .menu-card, .gallery-item, .stat-card, .nocturne-copy");
 if ("IntersectionObserver" in window && revealTargets.length > 0) {
   revealTargets.forEach(function (el, idx) {
     el.classList.add("scroll-reveal");
@@ -553,11 +553,11 @@ if ("IntersectionObserver" in window && revealTargets.length > 0) {
           setTimeout(function () {
             target.style.transitionDelay = "";
             target.classList.remove("scroll-reveal", "in-view");
-          }, 650);
+          }, 500);
         }
       });
     },
-    { threshold: 0.06 }
+    { threshold: 0.02 }
   );
 
   revealTargets.forEach(function (el) {

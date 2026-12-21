@@ -1,4 +1,4 @@
-# Local Coffee Shop Website
+# Aether Coffee Website
 
 A clean, responsive 5-page coffee shop & bakery website built with semantic HTML, CSS, and vanilla JavaScript, deployed on Cloudflare Pages with GitHub Auto-Deploy — plus a relational SQL schema and zero-dependency Node.js REST API foundation.
 

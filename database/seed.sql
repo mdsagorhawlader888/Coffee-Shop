@@ -1,4 +1,4 @@
--- Local Coffee Shop — Seed Data (12 Signature Drinks & Pastries)
+-- Aether Coffee — Seed Data (12 Signature Drinks & Pastries)
 
 INSERT INTO menu_items (slug, name, category, price_cents, description, tasting_notes, serving_option, image_url) VALUES
   ('espresso', 'Espresso', 'drinks', 350, 'Rich and bold', 'Dark Cocoa · Roasted Almond', 'Hot · Single/Double', 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80'),

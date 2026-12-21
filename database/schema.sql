@@ -1,4 +1,4 @@
--- Local Coffee Shop — Relational Database Schema (PostgreSQL / SQLite compatible)
+-- Aether Coffee — Relational Database Schema (PostgreSQL / SQLite compatible)
 
 CREATE TABLE IF NOT EXISTS menu_items (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

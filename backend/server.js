@@ -138,7 +138,7 @@ const server = http.createServer(async (req, res) => {
 
 if (require.main === module) {
   server.listen(PORT, "127.0.0.1", () => {
-    console.log("Local Coffee Shop API running on http://127.0.0.1:" + PORT);
+    console.log("Aether Coffee API running on http://127.0.0.1:" + PORT);
   });
 }
 

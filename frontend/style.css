@@ -711,31 +711,7 @@ img {
 }
 
 .hero-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  background-color: rgba(18, 12, 8, 0.24);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: #FCFBF8;
-  font-size: 1.5rem;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  z-index: 6;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
-}
-
-.hero-arrow:hover {
-  background-color: rgba(252, 251, 248, 0.92);
-  border-color: rgba(252, 251, 248, 0.92);
-  color: #1A1410;
-  transform: translateY(-50%) scale(1.06);
+  display: none;
 }
 
 .hero-arrow-prev {
@@ -782,7 +758,7 @@ img {
 }
 
 .hero-dot.is-active .hero-dot-fill {
-  animation: heroProgress 6.5s linear forwards;
+  animation: heroProgress 3s linear forwards;
 }
 
 .video-hero.is-paused .hero-dot.is-active .hero-dot-fill {

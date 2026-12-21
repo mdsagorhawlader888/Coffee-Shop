@@ -573,24 +573,27 @@ if (videoHero) {
   const prevArrow = videoHero.querySelector(".hero-arrow-prev");
   const nextArrow = videoHero.querySelector(".hero-arrow-next");
   const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SLIDE_DURATION = 6500;
+  const SLIDE_DURATION = 3000;
   let activeIdx = 0;
   let autoTimer = null;
-  let isPaused = false;
 
   function syncVideos() {
+    const nextIdx = (activeIdx + 1) % slides.length;
     slides.forEach(function (slide, idx) {
       const vid = slide.querySelector("video");
       if (!vid) return;
       if (idx === activeIdx) {
         vid.preload = "auto";
         if (!prefersReduced) {
+          try {
+            if (vid.readyState >= 1) vid.currentTime = 0;
+          } catch (e) {}
           vid.play().catch(function () {});
         }
       } else {
         vid.pause();
-        if (idx === (activeIdx + 1) % slides.length) {
-          vid.preload = "metadata";
+        if (idx === nextIdx) {
+          vid.preload = "auto";
         }
       }
     });
@@ -611,7 +614,7 @@ if (videoHero) {
 
   function scheduleNext() {
     if (autoTimer) clearTimeout(autoTimer);
-    if (prefersReduced || isPaused || document.hidden) return;
+    if (prefersReduced || document.hidden) return;
     autoTimer = setTimeout(function () {
       goToSlide(activeIdx + 1);
     }, SLIDE_DURATION);
@@ -648,18 +651,6 @@ if (videoHero) {
     dot.addEventListener("click", function () {
       goToSlide(i);
     });
-  });
-
-  videoHero.addEventListener("mouseenter", function () {
-    isPaused = true;
-    videoHero.classList.add("is-paused");
-    if (autoTimer) clearTimeout(autoTimer);
-  });
-
-  videoHero.addEventListener("mouseleave", function () {
-    isPaused = false;
-    videoHero.classList.remove("is-paused");
-    scheduleNext();
   });
 
   document.addEventListener("visibilitychange", function () {

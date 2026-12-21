@@ -564,3 +564,53 @@ if ("IntersectionObserver" in window && revealTargets.length > 0) {
     revealObserver.observe(el);
   });
 }
+
+// 10. Continuous Pour Scrollytelling Engine (only runs on index.html)
+const pourStory = document.querySelector("#pour-story");
+const pourStream = document.querySelector("#story-pour-stream");
+const parallaxNodes = document.querySelectorAll("#pour-story [data-parallax]");
+const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (pourStory && pourStream) {
+  let pathLength = 0;
+  try {
+    pathLength = pourStream.getTotalLength();
+    pourStream.style.strokeDasharray = String(pathLength);
+    pourStream.style.strokeDashoffset = prefersReducedMotion ? "0" : String(pathLength);
+  } catch (err) {
+    pathLength = 0;
+  }
+
+  let ticking = false;
+
+  function updatePourStory() {
+    ticking = false;
+    if (prefersReducedMotion) return;
+    const rect = pourStory.getBoundingClientRect();
+    const viewH = window.innerHeight || 800;
+    const total = rect.height - viewH * 0.25;
+    const raw = (viewH * 0.45 - rect.top) / (total > 0 ? total : 1);
+    const progress = Math.min(1, Math.max(0, raw));
+
+    if (pathLength > 0) {
+      pourStream.style.strokeDashoffset = String(pathLength * (1 - progress));
+    }
+
+    parallaxNodes.forEach(function (node) {
+      const factor = parseFloat(node.getAttribute("data-parallax") || "0");
+      const offset = (progress - 0.5) * factor * 1.4;
+      node.style.transform = "translate3d(0, " + offset.toFixed(1) + "px, 0)";
+    });
+  }
+
+  function requestPourTick() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updatePourStory);
+    }
+  }
+
+  window.addEventListener("scroll", requestPourTick, { passive: true });
+  window.addEventListener("resize", requestPourTick, { passive: true });
+  updatePourStory();
+}

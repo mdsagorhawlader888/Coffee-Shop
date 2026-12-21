@@ -44,24 +44,67 @@
   </header>
 
   <main>
-    <section class="hero-editorial">
-      <div class="container">
-        <div class="hero-editorial-grid">
-          <div class="hero-copy">
-            <span class="eyebrow">Aftabnagar &middot; Dhaka &middot; Est. 2026</span>
-            <h1>Welcome to <em>Aether Coffee</em></h1>
-            <p class="hero-lead">Small-batch espresso poured with restraint, paired with warm butter croissants baked fresh every morning inside our quiet neighborhood café.</p>
-            <div class="hero-actions">
+    <section class="pour-story" id="pour-story" aria-label="Aether Coffee brewing story">
+      <svg class="story-pour-svg" viewBox="0 0 1200 2400" preserveAspectRatio="none" aria-hidden="true">
+        <path class="story-pour-track" d="M600,470 C600,720 650,820 650,960 C650,1260 640,1400 500,1540 C380,1660 320,1720 320,1920" />
+        <path class="story-pour-stream" id="story-pour-stream" d="M600,470 C600,720 650,820 650,960 C650,1260 640,1400 500,1540 C380,1660 320,1720 320,1920" />
+      </svg>
+
+      <div class="story-chapter chapter-beans">
+        <div class="container story-grid story-grid-3">
+          <div class="story-headline-col">
+            <span class="eyebrow">Aether Coffee &middot; Aftabnagar</span>
+            <h1 class="story-display">WAKE<br>THE<br><em>BEANS</em></h1>
+            <a href="#chapter-bloom" class="text-link">Scroll to Brew &darr;</a>
+          </div>
+          <div class="story-visual" data-parallax="-32">
+            <img src="assets/story-beans.jpg" alt="Roasted coffee bean cracking cleanly above a glass espresso chamber" fetchpriority="high">
+          </div>
+          <div class="story-detail-col">
+            <span class="story-num">01</span>
+            <span class="eyebrow">Single-Origin Roast</span>
+            <h2>Specialty <em>Coffee</em></h2>
+            <p>Ethically sourced Arabica beans roasted in small batches every dawn, cracked fresh to unlock deep cocoa and toasted almond aromatics.</p>
+            <div class="story-cta-row">
               <a href="menu.html" class="btn">View Our Menu</a>
-              <a href="about.html" class="text-link">Our Story &rarr;</a>
             </div>
-            <div class="hero-meta-line">
+            <div class="hero-meta-line story-hours-mini">
               <span>Mon&ndash;Fri &nbsp;7am&ndash;8pm</span>
               <span>Sat&ndash;Sun &nbsp;8am&ndash;6pm</span>
             </div>
           </div>
-          <div class="hero-media">
-            <img src="assets/hero-editorial.jpg" alt="Espresso cup with golden crema, brass spoon, and warm flaky croissant on a sunlit travertine café table" fetchpriority="high">
+        </div>
+      </div>
+
+      <div class="story-chapter chapter-bloom" id="chapter-bloom">
+        <div class="container story-grid story-grid-bloom">
+          <div class="story-headline-col">
+            <span class="story-num">02</span>
+            <span class="eyebrow">Hand-Poured Precision</span>
+            <h2 class="story-display">LET IT<br><em>BLOOM</em></h2>
+            <p>Measured hot water poured slowly over a terracotta V60 lets every aroma bloom gently before dripping cleanly into glass.</p>
+          </div>
+          <div class="story-visual" data-parallax="26">
+            <img src="assets/story-bloom.jpg" alt="Terracotta V60 pour-over dripper with gooseneck kettle pouring hot water" loading="lazy">
+          </div>
+          <div class="story-detail-col story-detail-spacer" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="story-chapter chapter-latte">
+        <div class="container story-grid story-grid-latte">
+          <div class="story-visual" data-parallax="-26">
+            <img src="assets/story-latte.jpg" alt="Swirling ribbon of espresso and steamed milk pouring into a ceramic latte cup" loading="lazy">
+          </div>
+          <div class="story-detail-col">
+            <span class="story-num">03</span>
+            <span class="eyebrow">Signature Finish</span>
+            <h2 class="story-display">MAKE<br>TIME<br>TASTE<br><em>BETTER</em></h2>
+            <p>Velvety microfoam folds into rich golden crema &mdash; served warm beside flaky butter croissants baked fresh every morning.</p>
+            <div class="story-cta-row">
+              <a href="menu.html" class="btn">Explore Full Menu</a>
+              <a href="about.html" class="text-link">Our Story &rarr;</a>
+            </div>
           </div>
         </div>
       </div>

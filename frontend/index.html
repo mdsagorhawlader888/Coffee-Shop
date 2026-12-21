@@ -8,7 +8,7 @@
   <meta property="og:title" content="Aether Coffee — Specialty Coffee &amp; Bakery">
   <meta property="og:description" content="Start your day with freshly roasted coffee and scratch-baked pastries in Aftabnagar, Dhaka. Open Mon–Fri 7am–8pm, Sat–Sun 8am–6pm.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/hero-editorial.jpg">
+  <meta property="og:image" content="assets/videos/hero-1-beans.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171210' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M17 8h1a4 4 0 1 1 0 8h-1'/><path d='M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="has-video-hero">
   <div class="top-bar">
     <div class="container">
       Small-batch coffee roasted daily in Aftabnagar &middot; Open 7am&ndash;8pm
@@ -44,69 +44,113 @@
   </header>
 
   <main>
-    <section class="pour-story" id="pour-story" aria-label="Aether Coffee brewing story">
-      <svg class="story-pour-svg" viewBox="0 0 1200 2400" preserveAspectRatio="none" aria-hidden="true">
-        <path class="story-pour-track" d="M600,615 C600,770 650,840 650,960 C650,1260 640,1400 500,1540 C380,1660 320,1720 320,1920" />
-        <path class="story-pour-stream" id="story-pour-stream" d="M600,615 C600,770 650,840 650,960 C650,1260 640,1400 500,1540 C380,1660 320,1720 320,1920" />
-      </svg>
+    <section class="video-hero" id="video-hero" aria-label="Featured Aether Coffee highlights">
+      <div class="hero-slides">
+        <!-- Slide 1: Floating Roasted Beans & Steam -->
+        <article class="hero-slide is-active" data-theme-tint="#180E08">
+          <video class="hero-slide-video" autoplay muted loop playsinline preload="auto" poster="assets/videos/hero-1-beans.jpg">
+            <source src="assets/videos/hero-1-beans.mp4" type="video/mp4">
+          </video>
+          <div class="hero-slide-scrim scrim-espresso" aria-hidden="true"></div>
+          <div class="container hero-slide-inner">
+            <div class="hero-slide-content">
+              <span class="hero-badge">Artisan Roast &middot; Est. 2026</span>
+              <h1>ARTISAN<br><em>ROAST</em></h1>
+              <p>Ethically sourced single-origin Arabica roasted in small batches every dawn in Aftabnagar, Dhaka.</p>
+              <div class="hero-slide-actions">
+                <a href="menu.html" class="hero-btn hero-btn-cream">View Menu</a>
+                <a href="about.html" class="hero-btn hero-btn-ghost">Our Story</a>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <div class="story-chapter chapter-beans">
-        <div class="container story-grid story-grid-3">
-          <div class="story-headline-col">
-            <span class="eyebrow">Aether Coffee &middot; Aftabnagar</span>
-            <h1 class="story-display">WAKE<br>THE<br><em>BEANS</em></h1>
-            <a href="#chapter-bloom" class="text-link">Scroll to Brew &darr;</a>
-          </div>
-          <div class="story-visual" data-parallax="-32">
-            <img src="assets/story-beans.jpg" alt="Roasted coffee bean cracking cleanly above a glass espresso chamber" fetchpriority="high">
-          </div>
-          <div class="story-detail-col">
-            <span class="story-num">01</span>
-            <span class="eyebrow">Single-Origin Roast</span>
-            <h2>Specialty <em>Coffee</em></h2>
-            <p>Ethically sourced Arabica beans roasted in small batches every dawn, cracked fresh to unlock deep cocoa and toasted almond aromatics.</p>
-            <div class="story-cta-row">
-              <a href="menu.html" class="btn">View Our Menu</a>
-            </div>
-            <div class="hero-meta-line story-hours-mini">
-              <span>Mon&ndash;Fri &nbsp;7am&ndash;8pm</span>
-              <span>Sat&ndash;Sun &nbsp;8am&ndash;6pm</span>
+        <!-- Slide 2: Silky Rosetta Latte Pour -->
+        <article class="hero-slide" data-theme-tint="#4A2B16">
+          <video class="hero-slide-video" muted loop playsinline preload="metadata" poster="assets/videos/hero-2-latte.jpg">
+            <source src="assets/videos/hero-2-latte.mp4" type="video/mp4">
+          </video>
+          <div class="hero-slide-scrim scrim-caramel" aria-hidden="true"></div>
+          <div class="container hero-slide-inner">
+            <div class="hero-slide-content">
+              <span class="hero-badge">Signature Espresso Bar</span>
+              <h2>RICH<br><em>AROMA</em></h2>
+              <p>Velvety microfoam folded smoothly into golden crema &mdash; poured hot or over crystal ice.</p>
+              <div class="hero-slide-actions">
+                <a href="menu.html" class="hero-btn hero-btn-cream">Explore Drinks</a>
+                <a href="gallery.html" class="hero-btn hero-btn-ghost">View Gallery</a>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
+
+        <!-- Slide 3: Slow-Motion Coffee Splash -->
+        <article class="hero-slide" data-theme-tint="#17110D">
+          <video class="hero-slide-video" muted loop playsinline preload="none" poster="assets/videos/hero-3-splash.jpg">
+            <source src="assets/videos/hero-3-splash.mp4" type="video/mp4">
+          </video>
+          <div class="hero-slide-scrim scrim-nocturne" aria-hidden="true"></div>
+          <div class="container hero-slide-inner">
+            <div class="hero-slide-content">
+              <span class="hero-badge">House Signature</span>
+              <h2>BOLD<br><em>FLAVOR</em></h2>
+              <p>Deep cocoa intensity balanced with toasted hazelnut notes and a lingering velvety finish.</p>
+              <div class="hero-slide-actions">
+                <a href="menu.html" class="hero-btn hero-btn-cream">Shop Menu</a>
+                <a href="contact.html" class="hero-btn hero-btn-ghost">Find Us</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 4: Sunlit V60 Pour-Over -->
+        <article class="hero-slide" data-theme-tint="#2D2016">
+          <video class="hero-slide-video" muted loop playsinline preload="none" poster="assets/videos/hero-4-pourover.jpg">
+            <source src="assets/videos/hero-4-pourover.mp4" type="video/mp4">
+          </video>
+          <div class="hero-slide-scrim scrim-umber" aria-hidden="true"></div>
+          <div class="container hero-slide-inner">
+            <div class="hero-slide-content">
+              <span class="hero-badge">Pour-Over Bar</span>
+              <h2>PURE<br><em>BLOOM</em></h2>
+              <p>Slow hand-poured extraction releasing delicate floral sweetness and clean morning clarity.</p>
+              <div class="hero-slide-actions">
+                <a href="menu.html" class="hero-btn hero-btn-cream">Discover Brews</a>
+                <a href="about.html" class="hero-btn hero-btn-ghost">Meet the Team</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 5: Golden Amber Pour & Steam -->
+        <article class="hero-slide" data-theme-tint="#5A391E">
+          <video class="hero-slide-video" muted loop playsinline preload="none" poster="assets/videos/hero-5-golden.jpg">
+            <source src="assets/videos/hero-5-golden.mp4" type="video/mp4">
+          </video>
+          <div class="hero-slide-scrim scrim-amber" aria-hidden="true"></div>
+          <div class="container hero-slide-inner">
+            <div class="hero-slide-content">
+              <span class="hero-badge">Open Daily &middot; 7am&ndash;8pm</span>
+              <h2>ORDER<br><em>FRESH</em></h2>
+              <p>Pair your daily cup with warm butter croissants and scratch-baked pastries every morning.</p>
+              <div class="hero-slide-actions">
+                <a href="menu.html" class="hero-btn hero-btn-cream">Order Now</a>
+                <a href="contact.html" class="hero-btn hero-btn-ghost">Visit Café</a>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <div class="story-chapter chapter-bloom" id="chapter-bloom">
-        <div class="container story-grid story-grid-bloom">
-          <div class="story-headline-col">
-            <span class="story-num">02</span>
-            <span class="eyebrow">Hand-Poured Precision</span>
-            <h2 class="story-display">LET IT<br><em>BLOOM</em></h2>
-            <p>Measured hot water poured slowly over a terracotta V60 lets every aroma bloom gently before dripping cleanly into glass.</p>
-          </div>
-          <div class="story-visual" data-parallax="26">
-            <img src="assets/story-bloom.jpg" alt="Terracotta V60 pour-over dripper with gooseneck kettle pouring hot water" loading="lazy">
-          </div>
-          <div class="story-detail-col story-detail-spacer" aria-hidden="true"></div>
-        </div>
-      </div>
+      <button type="button" class="hero-arrow hero-arrow-prev" aria-label="Previous slide">&lsaquo;</button>
+      <button type="button" class="hero-arrow hero-arrow-next" aria-label="Next slide">&rsaquo;</button>
 
-      <div class="story-chapter chapter-latte">
-        <div class="container story-grid story-grid-latte">
-          <div class="story-visual" data-parallax="-26">
-            <img src="assets/story-latte.jpg" alt="Swirling ribbon of espresso and steamed milk pouring into a ceramic latte cup" loading="lazy">
-          </div>
-          <div class="story-detail-col">
-            <span class="story-num">03</span>
-            <span class="eyebrow">Signature Finish</span>
-            <h2 class="story-display">MAKE<br>TIME<br>TASTE<br><em>BETTER</em></h2>
-            <p>Velvety microfoam folds into rich golden crema &mdash; served warm beside flaky butter croissants baked fresh every morning.</p>
-            <div class="story-cta-row">
-              <a href="menu.html" class="btn">Explore Full Menu</a>
-              <a href="about.html" class="text-link">Our Story &rarr;</a>
-            </div>
-          </div>
-        </div>
+      <div class="hero-dots" role="tablist" aria-label="Hero slide navigation">
+        <button type="button" class="hero-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: Artisan Roast"><span class="hero-dot-fill"></span></button>
+        <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 2: Rich Aroma"><span class="hero-dot-fill"></span></button>
+        <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 3: Bold Flavor"><span class="hero-dot-fill"></span></button>
+        <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 4: Pure Bloom"><span class="hero-dot-fill"></span></button>
+        <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 5: Order Fresh"><span class="hero-dot-fill"></span></button>
       </div>
     </section>
 
@@ -316,7 +360,9 @@
       <div class="container">
         <div class="nocturne-grid">
           <div class="nocturne-media">
-            <img src="assets/roastery-mood.jpg" alt="Gooseneck kettle pouring hot water over single-origin coffee in a matte black dripper" loading="lazy">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/roastery-beans.jpg" aria-label="Dark roasted coffee beans falling into place in slow motion">
+              <source src="assets/videos/roastery-beans.mp4" type="video/mp4">
+            </video>
           </div>
           <div class="nocturne-copy">
             <span class="eyebrow">Aftabnagar Roastery</span>

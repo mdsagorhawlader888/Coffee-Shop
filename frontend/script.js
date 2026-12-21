@@ -565,52 +565,129 @@ if ("IntersectionObserver" in window && revealTargets.length > 0) {
   });
 }
 
-// 10. Continuous Pour Scrollytelling Engine (only runs on index.html)
-const pourStory = document.querySelector("#pour-story");
-const pourStream = document.querySelector("#story-pour-stream");
-const parallaxNodes = document.querySelectorAll("#pour-story [data-parallax]");
-const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// 10. Color-Morphing Video Hero Carousel (only runs on index.html)
+const videoHero = document.querySelector("#video-hero");
+if (videoHero) {
+  const slides = Array.from(videoHero.querySelectorAll(".hero-slide"));
+  const dots = Array.from(videoHero.querySelectorAll(".hero-dot"));
+  const prevArrow = videoHero.querySelector(".hero-arrow-prev");
+  const nextArrow = videoHero.querySelector(".hero-arrow-next");
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SLIDE_DURATION = 6500;
+  let activeIdx = 0;
+  let autoTimer = null;
+  let isPaused = false;
 
-if (pourStory && pourStream) {
-  let pathLength = 0;
-  try {
-    pathLength = pourStream.getTotalLength();
-    pourStream.style.strokeDasharray = String(pathLength);
-    pourStream.style.strokeDashoffset = prefersReducedMotion ? "0" : String(pathLength);
-  } catch (err) {
-    pathLength = 0;
-  }
-
-  let ticking = false;
-
-  function updatePourStory() {
-    ticking = false;
-    if (prefersReducedMotion) return;
-    const rect = pourStory.getBoundingClientRect();
-    const viewH = window.innerHeight || 800;
-    const total = rect.height - viewH * 0.25;
-    const raw = (viewH * 0.45 - rect.top) / (total > 0 ? total : 1);
-    const progress = Math.min(1, Math.max(0, raw));
-
-    if (pathLength > 0) {
-      pourStream.style.strokeDashoffset = String(pathLength * (1 - progress));
-    }
-
-    parallaxNodes.forEach(function (node) {
-      const factor = parseFloat(node.getAttribute("data-parallax") || "0");
-      const offset = (progress - 0.5) * factor * 1.4;
-      node.style.transform = "translate3d(0, " + offset.toFixed(1) + "px, 0)";
+  function syncVideos() {
+    slides.forEach(function (slide, idx) {
+      const vid = slide.querySelector("video");
+      if (!vid) return;
+      if (idx === activeIdx) {
+        vid.preload = "auto";
+        if (!prefersReduced) {
+          vid.play().catch(function () {});
+        }
+      } else {
+        vid.pause();
+        if (idx === (activeIdx + 1) % slides.length) {
+          vid.preload = "metadata";
+        }
+      }
     });
   }
 
-  function requestPourTick() {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(updatePourStory);
-    }
+  function restartDotAnimation(idx) {
+    dots.forEach(function (dot, i) {
+      dot.classList.toggle("is-active", i === idx);
+      dot.setAttribute("aria-selected", String(i === idx));
+      const fill = dot.querySelector(".hero-dot-fill");
+      if (fill && i === idx) {
+        fill.style.animation = "none";
+        void fill.offsetWidth;
+        fill.style.animation = "";
+      }
+    });
   }
 
-  window.addEventListener("scroll", requestPourTick, { passive: true });
-  window.addEventListener("resize", requestPourTick, { passive: true });
-  updatePourStory();
+  function scheduleNext() {
+    if (autoTimer) clearTimeout(autoTimer);
+    if (prefersReduced || isPaused || document.hidden) return;
+    autoTimer = setTimeout(function () {
+      goToSlide(activeIdx + 1);
+    }, SLIDE_DURATION);
+  }
+
+  function goToSlide(index) {
+    if (!slides.length) return;
+    activeIdx = (index + slides.length) % slides.length;
+    const tint = slides[activeIdx].getAttribute("data-theme-tint");
+    if (tint) videoHero.style.backgroundColor = tint;
+
+    slides.forEach(function (slide, i) {
+      slide.classList.toggle("is-active", i === activeIdx);
+    });
+
+    restartDotAnimation(activeIdx);
+    syncVideos();
+    scheduleNext();
+  }
+
+  if (nextArrow) {
+    nextArrow.addEventListener("click", function () {
+      goToSlide(activeIdx + 1);
+    });
+  }
+
+  if (prevArrow) {
+    prevArrow.addEventListener("click", function () {
+      goToSlide(activeIdx - 1);
+    });
+  }
+
+  dots.forEach(function (dot, i) {
+    dot.addEventListener("click", function () {
+      goToSlide(i);
+    });
+  });
+
+  videoHero.addEventListener("mouseenter", function () {
+    isPaused = true;
+    videoHero.classList.add("is-paused");
+    if (autoTimer) clearTimeout(autoTimer);
+  });
+
+  videoHero.addEventListener("mouseleave", function () {
+    isPaused = false;
+    videoHero.classList.remove("is-paused");
+    scheduleNext();
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (autoTimer) clearTimeout(autoTimer);
+      slides.forEach(function (slide) {
+        const v = slide.querySelector("video");
+        if (v) v.pause();
+      });
+    } else {
+      syncVideos();
+      scheduleNext();
+    }
+  });
+
+  let heroTouchX = 0;
+  videoHero.addEventListener("touchstart", function (e) {
+    if (e.changedTouches.length > 0) heroTouchX = e.changedTouches[0].clientX;
+  }, { passive: true });
+
+  videoHero.addEventListener("touchend", function (e) {
+    if (e.changedTouches.length > 0) {
+      const dx = e.changedTouches[0].clientX - heroTouchX;
+      if (Math.abs(dx) > 45) {
+        goToSlide(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+      }
+    }
+  }, { passive: true });
+
+  goToSlide(0);
 }

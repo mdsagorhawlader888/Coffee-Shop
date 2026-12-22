@@ -309,12 +309,42 @@ if (bagModal) {
 }
 
 if (bagConfirmBtn && bagConfirmMsg) {
-  bagConfirmBtn.addEventListener("click", function () {
-    if (Object.keys(bagItems).length === 0) return;
+  bagConfirmBtn.addEventListener("click", async function () {
+    const names = Object.keys(bagItems);
+    if (names.length === 0) return;
+
+    const payloadItems = names.map(function (name) {
+      return { name: name, qty: bagItems[name].qty };
+    });
+    const customerInput = document.querySelector("#bag-customer-name");
+    const customerName = customerInput ? customerInput.value.trim() : "";
+    const apiBase = (window.AETHER_API_BASE || "").replace(/\/+$/, "");
+
+    bagConfirmBtn.disabled = true;
+    let message = "Order received! Freshly brewed and baked items will be ready soon.";
+
+    if (apiBase) {
+      try {
+        const res = await fetch(apiBase + "/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ customerName: customerName, items: payloadItems })
+        });
+        const data = await res.json();
+        if (res.ok && data.order && data.order.orderCode) {
+          message = "Order " + data.order.orderCode + " saved! Total: $" + Number(data.order.total).toFixed(2) + ".";
+        }
+      } catch (err) {
+        // Offline fallback: keep UX smooth when backend is not running
+      }
+    }
+
     Object.keys(bagItems).forEach(function (k) { delete bagItems[k]; });
     saveBag();
     updateBagUI();
-    bagConfirmMsg.textContent = "Order received! Freshly brewed and baked items will be ready soon.";
+    if (customerInput) customerInput.value = "";
+    bagConfirmBtn.disabled = false;
+    bagConfirmMsg.textContent = message;
     bagConfirmMsg.classList.add("visible");
   });
 }
@@ -323,6 +353,35 @@ if (bagConfirmBtn && bagConfirmMsg) {
 if (bagPill || bagItemsList) {
   updateBagUI();
 }
+
+// Sync menu availability & prices from MySQL API when available (graceful fallback)
+(function hydrateLiveMenu() {
+  if (menuCategories.length === 0) return;
+  const apiBase = (window.AETHER_API_BASE || "").replace(/\/+$/, "");
+  if (!apiBase) return;
+  fetch(apiBase + "/api/menu")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.items) || data.items.length === 0) return;
+      const byName = new Map(data.items.map(function (it) { return [it.name.toLowerCase(), it]; }));
+      document.querySelectorAll(".menu-card").forEach(function (card) {
+        const h3 = card.querySelector("h3");
+        if (!h3) return;
+        const live = byName.get(h3.textContent.trim().toLowerCase());
+        if (!live) {
+          card.style.display = "none";
+          return;
+        }
+        const priceEl = card.querySelector(".menu-card-price");
+        if (priceEl) priceEl.textContent = "$" + Number(live.price).toFixed(2);
+        const addBtn = card.querySelector(".add-bag-btn");
+        if (addBtn) addBtn.setAttribute("data-price", Number(live.price).toFixed(2));
+        const descEl = card.querySelector(".menu-card-desc");
+        if (descEl && live.description) descEl.textContent = live.description;
+      });
+    })
+    .catch(function () {});
+})();
 
 // 5. Gallery Lightbox Carousel (only runs on gallery.html)
 const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
@@ -443,6 +502,22 @@ const formStatus = document.querySelector("#form-status");
 if (form) {
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    const apiBase = (window.AETHER_API_BASE || "").replace(/\/+$/, "");
+    const payload = {
+      name: (form.querySelector("#name") ? form.querySelector("#name").value : "").trim(),
+      email: (form.querySelector("#email") ? form.querySelector("#email").value : "").trim(),
+      subject: (form.querySelector("#subject") ? form.querySelector("#subject").value : "").trim(),
+      message: (form.querySelector("#message") ? form.querySelector("#message").value : "").trim()
+    };
+
+    if (apiBase) {
+      fetch(apiBase + "/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    }
+
     alert("Thank you! Your message has been sent.");
     if (formStatus) {
       formStatus.textContent = "Thank you! Your message has been sent. We will reply shortly.";

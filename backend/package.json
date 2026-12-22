@@ -1,10 +1,16 @@
 {
-  "name": "local-coffee-shop-backend",
-  "version": "1.0.0",
-  "description": "Lightweight zero-dependency Node.js REST API for Aether Coffee",
+  "name": "aether-coffee-backend",
+  "version": "2.0.0",
+  "description": "Node.js + MySQL 8.x REST API and Admin backend for Aether Coffee",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "db:init": "node scripts/init-db.js",
+    "test:api": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.12.0"
   },
   "engines": {
     "node": ">=18"

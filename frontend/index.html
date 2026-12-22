@@ -8,7 +8,7 @@
   <meta property="og:title" content="Aether Coffee — Specialty Coffee &amp; Bakery">
   <meta property="og:description" content="Start your day with freshly roasted coffee and scratch-baked pastries in Aftabnagar, Dhaka. Open Mon–Fri 7am–8pm, Sat–Sun 8am–6pm.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/videos/hero-1-beans.jpg">
+  <meta property="og:image" content="assets/hero-editorial.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171210' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M17 8h1a4 4 0 1 1 0 8h-1'/><path d='M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-<body class="has-video-hero">
+<body>
   <div class="top-bar">
     <div class="container">
       Small-batch coffee roasted daily in Aftabnagar &middot; Open 7am&ndash;8pm
@@ -44,59 +44,26 @@
   </header>
 
   <main>
-    <section class="video-hero" id="video-hero" aria-label="Featured Aether Coffee film showcase">
-      <h1 class="sr-only">Aether Coffee &mdash; Specialty Coffee &amp; Bakery</h1>
-      <div class="hero-slides">
-        <!-- Slide 1: Floating Roasted Beans & Steam -->
-        <article class="hero-slide is-active" data-theme-tint="#180E08">
-          <video class="hero-slide-video" autoplay muted loop playsinline preload="auto" poster="assets/videos/hero-1-beans.jpg" aria-label="Floating roasted coffee beans with warm curling steam">
-            <source src="assets/videos/hero-1-beans.mp4" type="video/mp4">
-          </video>
-          <div class="hero-slide-scrim" aria-hidden="true"></div>
-        </article>
-
-        <!-- Slide 2: Silky Rosetta Latte Pour -->
-        <article class="hero-slide" data-theme-tint="#4A2B16">
-          <video class="hero-slide-video" muted loop playsinline preload="metadata" poster="assets/videos/hero-2-latte.jpg" aria-label="Silky espresso and milk poured into rosetta latte art">
-            <source src="assets/videos/hero-2-latte.mp4" type="video/mp4">
-          </video>
-          <div class="hero-slide-scrim" aria-hidden="true"></div>
-        </article>
-
-        <!-- Slide 3: Slow-Motion Coffee Splash -->
-        <article class="hero-slide" data-theme-tint="#17110D">
-          <video class="hero-slide-video" muted loop playsinline preload="none" poster="assets/videos/hero-3-splash.jpg" aria-label="Slow-motion coffee splashing from a stoneware cup">
-            <source src="assets/videos/hero-3-splash.mp4" type="video/mp4">
-          </video>
-          <div class="hero-slide-scrim" aria-hidden="true"></div>
-        </article>
-
-        <!-- Slide 4: Sunlit V60 Pour-Over -->
-        <article class="hero-slide" data-theme-tint="#2D2016">
-          <video class="hero-slide-video" muted loop playsinline preload="none" poster="assets/videos/hero-4-pourover.jpg" aria-label="Sunlit V60 pour-over coffee brewed with a gooseneck kettle">
-            <source src="assets/videos/hero-4-pourover.mp4" type="video/mp4">
-          </video>
-          <div class="hero-slide-scrim" aria-hidden="true"></div>
-        </article>
-
-        <!-- Slide 5: Golden Amber Pour & Steam -->
-        <article class="hero-slide" data-theme-tint="#5A391E">
-          <video class="hero-slide-video" muted loop playsinline preload="none" poster="assets/videos/hero-5-golden.jpg" aria-label="Amber coffee poured into a ceramic cup with rising steam">
-            <source src="assets/videos/hero-5-golden.mp4" type="video/mp4">
-          </video>
-          <div class="hero-slide-scrim" aria-hidden="true"></div>
-        </article>
-      </div>
-
-      <button type="button" class="hero-arrow hero-arrow-prev" aria-label="Previous slide">&lsaquo;</button>
-      <button type="button" class="hero-arrow hero-arrow-next" aria-label="Next slide">&rsaquo;</button>
-
-      <div class="hero-dots" role="tablist" aria-label="Hero slide navigation">
-        <button type="button" class="hero-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: Artisan Roast"><span class="hero-dot-fill"></span></button>
-        <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 2: Rich Aroma"><span class="hero-dot-fill"></span></button>
-        <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 3: Bold Flavor"><span class="hero-dot-fill"></span></button>
-        <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 4: Pure Bloom"><span class="hero-dot-fill"></span></button>
-        <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 5: Order Fresh"><span class="hero-dot-fill"></span></button>
+    <section class="hero-editorial">
+      <div class="container">
+        <div class="hero-editorial-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Aftabnagar &middot; Dhaka &middot; Est. 2026</span>
+            <h1>Welcome to <em>Aether Coffee</em></h1>
+            <p class="hero-lead">Small-batch espresso poured with restraint, paired with warm butter croissants baked fresh every morning inside our quiet neighborhood café.</p>
+            <div class="hero-actions">
+              <a href="menu.html" class="btn">View Our Menu</a>
+              <a href="about.html" class="text-link">Our Story &rarr;</a>
+            </div>
+            <div class="hero-meta-line">
+              <span>Mon&ndash;Fri &nbsp;7am&ndash;8pm</span>
+              <span>Sat&ndash;Sun &nbsp;8am&ndash;6pm</span>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="assets/hero-editorial.jpg" alt="Espresso cup with golden crema, brass spoon, and warm flaky croissant on a sunlit travertine café table" fetchpriority="high">
+          </div>
+        </div>
       </div>
     </section>
 
@@ -306,9 +273,7 @@
       <div class="container">
         <div class="nocturne-grid">
           <div class="nocturne-media">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/roastery-beans.jpg" aria-label="Dark roasted coffee beans falling into place in slow motion">
-              <source src="assets/videos/roastery-beans.mp4" type="video/mp4">
-            </video>
+            <img src="assets/roastery-mood.jpg" alt="Gooseneck kettle pouring hot water over single-origin coffee in a matte black dripper" loading="lazy">
           </div>
           <div class="nocturne-copy">
             <span class="eyebrow">Aftabnagar Roastery</span>
@@ -344,7 +309,6 @@
             <li><a href="menu.html">Menu</a></li>
             <li><a href="gallery.html">Gallery</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="admin.html">Admin</a></li>
           </ul>
         </div>
         <div class="footer-col">

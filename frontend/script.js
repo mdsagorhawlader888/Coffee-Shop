@@ -309,42 +309,12 @@ if (bagModal) {
 }
 
 if (bagConfirmBtn && bagConfirmMsg) {
-  bagConfirmBtn.addEventListener("click", async function () {
-    const names = Object.keys(bagItems);
-    if (names.length === 0) return;
-
-    const payloadItems = names.map(function (name) {
-      return { name: name, qty: bagItems[name].qty };
-    });
-    const customerInput = document.querySelector("#bag-customer-name");
-    const customerName = customerInput ? customerInput.value.trim() : "";
-    const apiBase = (window.AETHER_API_BASE || "").replace(/\/+$/, "");
-
-    bagConfirmBtn.disabled = true;
-    let message = "Order received! Freshly brewed and baked items will be ready soon.";
-
-    if (apiBase) {
-      try {
-        const res = await fetch(apiBase + "/api/orders", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ customerName: customerName, items: payloadItems })
-        });
-        const data = await res.json();
-        if (res.ok && data.order && data.order.orderCode) {
-          message = "Order " + data.order.orderCode + " saved! Total: $" + Number(data.order.total).toFixed(2) + ".";
-        }
-      } catch (err) {
-        // Offline fallback: keep UX smooth when backend is not running
-      }
-    }
-
+  bagConfirmBtn.addEventListener("click", function () {
+    if (Object.keys(bagItems).length === 0) return;
     Object.keys(bagItems).forEach(function (k) { delete bagItems[k]; });
     saveBag();
     updateBagUI();
-    if (customerInput) customerInput.value = "";
-    bagConfirmBtn.disabled = false;
-    bagConfirmMsg.textContent = message;
+    bagConfirmMsg.textContent = "Order received! Freshly brewed and baked items will be ready soon.";
     bagConfirmMsg.classList.add("visible");
   });
 }
@@ -353,35 +323,6 @@ if (bagConfirmBtn && bagConfirmMsg) {
 if (bagPill || bagItemsList) {
   updateBagUI();
 }
-
-// Sync menu availability & prices from MySQL API when available (graceful fallback)
-(function hydrateLiveMenu() {
-  if (menuCategories.length === 0) return;
-  const apiBase = (window.AETHER_API_BASE || "").replace(/\/+$/, "");
-  if (!apiBase) return;
-  fetch(apiBase + "/api/menu")
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (data) {
-      if (!data || !Array.isArray(data.items) || data.items.length === 0) return;
-      const byName = new Map(data.items.map(function (it) { return [it.name.toLowerCase(), it]; }));
-      document.querySelectorAll(".menu-card").forEach(function (card) {
-        const h3 = card.querySelector("h3");
-        if (!h3) return;
-        const live = byName.get(h3.textContent.trim().toLowerCase());
-        if (!live) {
-          card.style.display = "none";
-          return;
-        }
-        const priceEl = card.querySelector(".menu-card-price");
-        if (priceEl) priceEl.textContent = "$" + Number(live.price).toFixed(2);
-        const addBtn = card.querySelector(".add-bag-btn");
-        if (addBtn) addBtn.setAttribute("data-price", Number(live.price).toFixed(2));
-        const descEl = card.querySelector(".menu-card-desc");
-        if (descEl && live.description) descEl.textContent = live.description;
-      });
-    })
-    .catch(function () {});
-})();
 
 // 5. Gallery Lightbox Carousel (only runs on gallery.html)
 const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
@@ -502,22 +443,6 @@ const formStatus = document.querySelector("#form-status");
 if (form) {
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    const apiBase = (window.AETHER_API_BASE || "").replace(/\/+$/, "");
-    const payload = {
-      name: (form.querySelector("#name") ? form.querySelector("#name").value : "").trim(),
-      email: (form.querySelector("#email") ? form.querySelector("#email").value : "").trim(),
-      subject: (form.querySelector("#subject") ? form.querySelector("#subject").value : "").trim(),
-      message: (form.querySelector("#message") ? form.querySelector("#message").value : "").trim()
-    };
-
-    if (apiBase) {
-      fetch(apiBase + "/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      }).catch(function () {});
-    }
-
     alert("Thank you! Your message has been sent.");
     if (formStatus) {
       formStatus.textContent = "Thank you! Your message has been sent. We will reply shortly.";
@@ -638,122 +563,4 @@ if ("IntersectionObserver" in window && revealTargets.length > 0) {
   revealTargets.forEach(function (el) {
     revealObserver.observe(el);
   });
-}
-
-// 10. Color-Morphing Video Hero Carousel (only runs on index.html)
-const videoHero = document.querySelector("#video-hero");
-if (videoHero) {
-  const slides = Array.from(videoHero.querySelectorAll(".hero-slide"));
-  const dots = Array.from(videoHero.querySelectorAll(".hero-dot"));
-  const prevArrow = videoHero.querySelector(".hero-arrow-prev");
-  const nextArrow = videoHero.querySelector(".hero-arrow-next");
-  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SLIDE_DURATION = 3000;
-  let activeIdx = 0;
-  let autoTimer = null;
-
-  function syncVideos() {
-    const nextIdx = (activeIdx + 1) % slides.length;
-    slides.forEach(function (slide, idx) {
-      const vid = slide.querySelector("video");
-      if (!vid) return;
-      if (idx === activeIdx) {
-        vid.preload = "auto";
-        if (!prefersReduced) {
-          try {
-            if (vid.readyState >= 1) vid.currentTime = 0;
-          } catch (e) {}
-          vid.play().catch(function () {});
-        }
-      } else {
-        vid.pause();
-        if (idx === nextIdx) {
-          vid.preload = "auto";
-        }
-      }
-    });
-  }
-
-  function restartDotAnimation(idx) {
-    dots.forEach(function (dot, i) {
-      dot.classList.toggle("is-active", i === idx);
-      dot.setAttribute("aria-selected", String(i === idx));
-      const fill = dot.querySelector(".hero-dot-fill");
-      if (fill && i === idx) {
-        fill.style.animation = "none";
-        void fill.offsetWidth;
-        fill.style.animation = "";
-      }
-    });
-  }
-
-  function scheduleNext() {
-    if (autoTimer) clearTimeout(autoTimer);
-    if (prefersReduced || document.hidden) return;
-    autoTimer = setTimeout(function () {
-      goToSlide(activeIdx + 1);
-    }, SLIDE_DURATION);
-  }
-
-  function goToSlide(index) {
-    if (!slides.length) return;
-    activeIdx = (index + slides.length) % slides.length;
-    const tint = slides[activeIdx].getAttribute("data-theme-tint");
-    if (tint) videoHero.style.backgroundColor = tint;
-
-    slides.forEach(function (slide, i) {
-      slide.classList.toggle("is-active", i === activeIdx);
-    });
-
-    restartDotAnimation(activeIdx);
-    syncVideos();
-    scheduleNext();
-  }
-
-  if (nextArrow) {
-    nextArrow.addEventListener("click", function () {
-      goToSlide(activeIdx + 1);
-    });
-  }
-
-  if (prevArrow) {
-    prevArrow.addEventListener("click", function () {
-      goToSlide(activeIdx - 1);
-    });
-  }
-
-  dots.forEach(function (dot, i) {
-    dot.addEventListener("click", function () {
-      goToSlide(i);
-    });
-  });
-
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) {
-      if (autoTimer) clearTimeout(autoTimer);
-      slides.forEach(function (slide) {
-        const v = slide.querySelector("video");
-        if (v) v.pause();
-      });
-    } else {
-      syncVideos();
-      scheduleNext();
-    }
-  });
-
-  let heroTouchX = 0;
-  videoHero.addEventListener("touchstart", function (e) {
-    if (e.changedTouches.length > 0) heroTouchX = e.changedTouches[0].clientX;
-  }, { passive: true });
-
-  videoHero.addEventListener("touchend", function (e) {
-    if (e.changedTouches.length > 0) {
-      const dx = e.changedTouches[0].clientX - heroTouchX;
-      if (Math.abs(dx) > 45) {
-        goToSlide(dx < 0 ? activeIdx + 1 : activeIdx - 1);
-      }
-    }
-  }, { passive: true });
-
-  goToSlide(0);
 }

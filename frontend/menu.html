@@ -15,7 +15,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap">
   <script>try{if(localStorage.getItem('coffee-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
   <link rel="stylesheet" href="style.css">
-  <script src="config.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -297,10 +296,6 @@
         <button class="bag-modal-close" id="bag-modal-close" type="button" aria-label="Close bag">&times;</button>
       </div>
       <ul class="bag-items-list" id="bag-items-list"></ul>
-      <div class="bag-customer-row">
-        <label for="bag-customer-name">Guest Name (Optional)</label>
-        <input type="text" id="bag-customer-name" maxlength="120" placeholder="Your name for pickup">
-      </div>
       <div class="bag-modal-footer">
         <strong id="bag-modal-total">Total: $0.00</strong>
         <button class="btn" id="bag-confirm-btn" type="button">Confirm Order</button>
@@ -326,7 +321,6 @@
             <li><a href="menu.html">Menu</a></li>
             <li><a href="gallery.html">Gallery</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="admin.html">Admin</a></li>
           </ul>
         </div>
         <div class="footer-col">
